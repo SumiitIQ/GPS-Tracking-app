@@ -1,17 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, AppStateStatus, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-export const VIDEO_INTRO_SEEN_KEY = 'nirdesh.video.intro.seen.v1';
-
 const INTRO_VIDEO = require('../../assets/videos/nirdesh-intro.mp4');
 
 export default function VideoIntro() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   const player = useVideoPlayer(INTRO_VIDEO, p => {
     p.loop = false;
@@ -19,23 +16,32 @@ export default function VideoIntro() {
     p.keepScreenOnWhilePlaying = true;
   });
 
-  const close = useCallback(async () => {
+  const close = useCallback(() => {
     player.pause();
     setVisible(false);
-    try { await AsyncStorage.setItem(VIDEO_INTRO_SEEN_KEY, '1'); } catch { /* still dismiss */ }
   }, [player]);
 
-  // Show only once on first app open.
+  const replay = useCallback(() => {
+    setVisible(true);
+    try { player.replay(); } catch { /* user can continue */ }
+    try { player.play(); } catch { /* user can continue */ }
+  }, [player]);
+
+  // Replay whenever the app returns to the foreground.
+  const appState = useRef<AppStateStatus>(AppState.currentState);
   useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const seen = await AsyncStorage.getItem(VIDEO_INTRO_SEEN_KEY);
-        if (mounted && !seen) setVisible(true);
-      } catch { /* if storage fails, skip intro rather than block app */ }
-    })();
-    return () => { mounted = false; };
-  }, []);
+    const subscription = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+      const previousState = appState.current;
+      appState.current = nextState;
+      if (
+        (previousState === 'inactive' || previousState === 'background') &&
+        nextState === 'active'
+      ) {
+        replay();
+      }
+    });
+    return () => subscription.remove();
+  }, [replay]);
 
   // Play / pause with visibility.
   useEffect(() => {
@@ -48,7 +54,7 @@ export default function VideoIntro() {
   }, [visible, player]);
 
   // Dismiss automatically when the 4.9s intro finishes.
-  useEventListener(player, 'playToEnd', () => { void close(); });
+  useEventListener(player, 'playToEnd', () => { close(); });
 
   return (
     <Modal
@@ -56,7 +62,7 @@ export default function VideoIntro() {
       visible={visible}
       animationType="fade"
       statusBarTranslucent
-      onRequestClose={() => { void close(); }}
+      onRequestClose={() => { close(); }}
     >
       <View style={styles.container}>
         <VideoView
@@ -71,7 +77,7 @@ export default function VideoIntro() {
         <SafeAreaView style={styles.overlay} pointerEvents="box-none">
           <TouchableOpacity
             style={styles.skipBtn}
-            onPress={() => { void close(); }}
+            onPress={() => { close(); }}
             activeOpacity={0.8}
             accessibilityRole="button"
             accessibilityLabel="Skip intro"
