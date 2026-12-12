@@ -189,7 +189,11 @@ const getArcGISHtml = (apiKey: string, routeLineJSON: string) => `
         };
         
         window.setBasemap = function(type) {
-          if (map) map.basemap = type;
+          try {
+            if (map) map.basemap = type;
+          } catch (e) {
+            window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'BASEMAP_ERROR', message: String(e) }));
+          }
         };
 
         window.resetNorth = function() {
@@ -417,7 +421,7 @@ export default function NavigateTab() {
           <TouchableOpacity style={styles.layerOption} onPress={() => handleSetBasemap('topo-vector')}>
             <Text style={styles.layerOptionText}>Topographic</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.layerOption} onPress={() => handleSetBasemap('osm')}>
+          <TouchableOpacity style={styles.layerOption} onPress={() => handleSetBasemap('streets-vector')}>
             <Text style={styles.layerOptionText}>Street</Text>
           </TouchableOpacity>
         </View>

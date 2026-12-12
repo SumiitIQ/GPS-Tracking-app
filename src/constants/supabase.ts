@@ -5,7 +5,7 @@
 // ============================================================
 
 export const SUPABASE_URL = 'https://pexkoxqazawomgvhjure.supabase.co';
-export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBleGtveHFhemF3b21ndmhqdXJlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMDA0MjAsImV4cCI6MjEwMTc3NjQyMH0.BTQQUz70AnRwpIM4SI-zpiw-LcZG9ZFTAcL8QE9h2vQ';
+export const SUPABASE_ANON_KEY = 'sb_publishable_IPDW_xwmi-HgpzWhPKuFQQ_PblFtJXx';
 
 // ============================================================
 // ARCGIS CONFIGURATION (from web project)

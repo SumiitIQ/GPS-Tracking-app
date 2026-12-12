@@ -61,7 +61,16 @@
           "image": "./assets/images/neon-app-icon.png",
           "imageWidth": 300
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Nirdesh needs photo access to attach trash photos.",
+          "cameraPermission": "Nirdesh needs camera access to photograph trash.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,

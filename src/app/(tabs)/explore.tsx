@@ -499,6 +499,9 @@ useEffect(() => {
         </TouchableOpacity>
         
         <View style={styles.actionStack}>
+          <TouchableOpacity style={styles.actionBtn} onPress={() => router.push('/trash-reports' as any)}>
+            <Ionicons name="trash" size={22} color="#3b82f6" />
+          </TouchableOpacity>
           <TouchableOpacity style={styles.actionBtn} onPress={() => setIsLayerOpen(!isLayerOpen)}>
             <Ionicons name="layers" size={22} color="#3b82f6" />
           </TouchableOpacity>

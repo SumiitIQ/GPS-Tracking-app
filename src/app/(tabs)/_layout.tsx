@@ -1,6 +1,6 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Platform, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,6 +11,7 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
     { name: 'index', icon: 'home', label: 'Home' },
     { name: 'explore', icon: 'map', label: 'Explore' },
     { name: 'record', icon: 'add', label: '', isCenter: true },
+    { name: 'community', icon: 'people', label: 'Community' },
     { name: 'activity', icon: 'list', label: 'Activity' },
     { name: 'profile', icon: 'person', label: 'Profile' },
   ];
@@ -52,7 +53,16 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
                 size={22}
                 color={isFocused ? '#2D7D78' : '#9CA3AF'}
               />
-              {isFocused && tab.label ? (
+              {tab.name === 'community' ? (
+                <Text
+                  style={[
+                    styles.tabLabel,
+                    { color: isFocused ? '#2D7D78' : '#9CA3AF' },
+                  ]}
+                >
+                  Community
+                </Text>
+              ) : isFocused && tab.label ? (
                 <View style={styles.activeDot} />
               ) : null}
             </TouchableOpacity>
@@ -72,6 +82,8 @@ export default function TabLayout() {
       <Tabs.Screen name="index" />
       <Tabs.Screen name="explore" />
       <Tabs.Screen name="record" />
+      <Tabs.Screen name="community" />
+      <Tabs.Screen name="trash-reports" />
       <Tabs.Screen name="activity" />
       <Tabs.Screen name="profile" />
     </Tabs>
@@ -108,6 +120,11 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     backgroundColor: '#2D7D78',
     marginTop: 3,
+  },
+  tabLabel: {
+    fontSize: 9,
+    fontWeight: '600',
+    marginTop: 2,
   },
   centerBtn: {
     flex: 1,

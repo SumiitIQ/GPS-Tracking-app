@@ -2,37 +2,12 @@ import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
   ActivityIndicator, KeyboardAvoidingView, Platform, Alert,
-  StatusBar, Dimensions, ScrollView,
+  StatusBar, ScrollView, Image,
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
 
-const { width, height } = Dimensions.get('window');
-
-const SLIDES = [
-  {
-    title: 'Record your\nown routes',
-    subtitle: 'Use GPS and compass to capture your trek, even without a signal.',
-    step: '1/3',
-    pinIcon: 'location' as const,
-  },
-  {
-    title: 'Explore trusted\nroutes',
-    subtitle: 'Find treks, view maps and terrain, and follow with confidence.',
-    step: '2/3',
-    pinIcon: 'compass' as const,
-  },
-  {
-    title: 'Share your\njourney',
-    subtitle: 'Save, publish and help the community grow.',
-    step: '3/3',
-    pinIcon: 'share-social' as const,
-  },
-];
-
 export default function AuthScreen() {
-  const [phase, setPhase] = useState<'onboarding' | 'auth'>('onboarding');
-  const [slide, setSlide] = useState(0);
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -53,64 +28,6 @@ export default function AuthScreen() {
     if (error) Alert.alert('Error', error.message);
   };
 
-  if (phase === 'onboarding') {
-    const current = SLIDES[slide];
-    const isLast = slide === SLIDES.length - 1;
-
-    return (
-      <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor="#F5F2ED" />
-
-        {/* Step indicator */}
-        <View style={styles.stepRow}>
-          <Text style={styles.stepText}>{current.step}</Text>
-          <TouchableOpacity onPress={() => setPhase('auth')}>
-            <Text style={styles.skipText}>Skip</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Illustration */}
-        <View style={styles.illustrationBox}>
-          <View style={styles.mountainIllustration}>
-            {/* Simple geometric mountain shapes */}
-            <View style={[styles.mtn, { width: 180, height: 130, backgroundColor: '#D4E8E6', bottom: 0, left: 20 }]} />
-            <View style={[styles.mtn, { width: 140, height: 100, backgroundColor: '#2D7D78', bottom: 0, right: 10 }]} />
-            <View style={[styles.mtn, { width: 160, height: 140, backgroundColor: '#1A5C57', bottom: 0, left: 60 }]} />
-            <View style={[styles.pin, { bottom: 115, left: 100 }]}>
-              <Ionicons name={current.pinIcon} size={28} color="#D4522A" />
-            </View>
-          </View>
-        </View>
-
-        {/* Text */}
-        <View style={styles.textArea}>
-          <Text style={styles.slideTitle}>{current.title}</Text>
-          <Text style={styles.slideSubtitle}>{current.subtitle}</Text>
-        </View>
-
-        {/* Dots */}
-        <View style={styles.dots}>
-          {SLIDES.map((_, i) => (
-            <View key={i} style={[styles.dot, i === slide && styles.dotActive]} />
-          ))}
-        </View>
-
-        {/* Buttons */}
-        <View style={styles.btnRow}>
-          {!isLast ? (
-            <TouchableOpacity style={styles.nextBtn} onPress={() => setSlide(s => s + 1)}>
-              <Text style={styles.nextBtnText}>Next</Text>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity style={styles.nextBtn} onPress={() => setPhase('auth')}>
-              <Text style={styles.nextBtnText}>Get Started</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-      </View>
-    );
-  }
-
   // AUTH FORM
   return (
     <KeyboardAvoidingView
@@ -122,9 +39,12 @@ export default function AuthScreen() {
 
         {/* Logo */}
         <View style={styles.logoRow}>
-          <View style={styles.logoIcon}>
-            <Ionicons name="triangle" size={22} color="#fff" />
-          </View>
+          <Image
+            source={require('../../assets/images/neon-app-icon.png')}
+            style={styles.logoIcon}
+            resizeMode="contain"
+            accessibilityLabel="Nirdesh app logo"
+          />
           <Text style={styles.logoText}>Nirdesh</Text>
         </View>
 
@@ -234,10 +154,10 @@ const styles = StyleSheet.create({
   authScroll: { flexGrow: 1, paddingHorizontal: 28, paddingTop: 64, paddingBottom: 40 },
   logoRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 36 },
   logoIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: '#2D7D78',
+    width: 42,
+    height: 42,
+    borderRadius: 11,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,

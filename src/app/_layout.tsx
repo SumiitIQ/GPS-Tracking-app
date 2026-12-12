@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from '../context/AuthContext';
 import { View, ActivityIndicator } from 'react-native';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import { useEffect } from 'react';
+import VideoIntro from '../components/VideoIntro';
 import { 
   useFonts,
   Inter_400Regular,
@@ -64,6 +65,7 @@ export default function Layout() {
   return (
     <AuthProvider>
       <RootNavigator />
+      <VideoIntro />
     </AuthProvider>
   );
 }
